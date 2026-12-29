@@ -133,8 +133,9 @@ async function email(env, kind, down, at) {
 
 async function main(env) {
   if (!env.SUPABASE_URL || !env.SUPABASE_KEY) {
-    console.log("Set up first: SUPABASE_URL in the workflow and the UPTIME_SUPABASE_KEY secret (the app's publishable key).");
-    process.exitCode = 1;
+    // Not switched on yet: skip quietly (a pass), so the */10 schedule doesn't turn the Actions tab red and send a
+    // failure email every 10 minutes before the secret exists. Adding UPTIME_SUPABASE_KEY switches it on.
+    console.log("Not set up yet, so nothing was checked: add the UPTIME_SUPABASE_KEY secret (the app's publishable key).");
     return;
   }
   const list = parts(env.SUPABASE_URL.replace(/\/+$/, ""));
